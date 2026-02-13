@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raksha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #ff6a88, #ff99ac, #6a11cb, #2575fc);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  padding: 20px;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  margin-top: 15vh;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 48px);
+  color: gold;
+  text-shadow: 0 0 15px gold, 0 0 30px pink;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px gold; }
+  to { text-shadow: 0 0 30px white, 0 0 50px gold; }
+}
+
+h2 {
+  font-size: clamp(22px, 5vw, 36px);
+  margin-top: 10px;
+}
+
+p {
+  font-size: clamp(16px, 4.5vw, 22px);
+  line-height: 1.7em;
+  margin-top: 25px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, gold, pink);
+  color: black;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Colorful Popup */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffdde1);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px white;
+  color: black;
+  font-size: 20px;
+  max-width: 300px;
+  text-align: center;
+  transition: 0.4s ease;
+  z-index: 10;
+}
+
+.popup.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  top: 0;
+  left: 0;
+  display: none;
+  z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Valentine's Day ❤️</h1>
+  <h2>Raksha 💖</h2>
+
+  <p>
+    From the moment you entered my life, everything became more beautiful.
+    You are my happiness, my heartbeat, my forever love.
+  </p>
+
+  <button onclick="showPopup()">My Promise 💍</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+  ❤️ I promise to hold your hand through every storm of life. ❤️
+  <br><br>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+function showPopup() {
+  document.getElementById("popup").classList.add("show");
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closePopup() {
+  document.getElementById("popup").classList.remove("show");
+  document.getElementById("overlay").style.display = "none";
+}
+
+for (let i = 0; i < 35; i++) {
+  let heart = document.createElement("div");
+  heart.innerHTML = "❤";
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
